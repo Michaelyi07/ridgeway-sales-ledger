@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山序零售 · 全渠道销售漏斗</title><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}button,select,input{color:inherit;font:inherit;padding:8px 13px;background:white;border:1px solid var(--line);border-radius:8px;min-height:40px}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.52}button:hover:not(:disabled),select:hover{border-color:var(--accent)}:focus-visible{outline:3px solid #da741e;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.04em}h2{font-size:17px}h3{font-size:15px}section,article,aside{min-width:0}small,.muted{color:var(--muted);font-size:13px}strong,b{font-weight:650}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:21px}.scroll{overflow:auto}table{white-space:nowrap;width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid var(--line);padding:12px 14px}th{font-size:13px;color:var(--muted);background:var(--bg)}tr:last-child td{border:0}svg{display:block;max-width:100%}button{font-weight:600}main,header>div{width:min(1260px,94%);margin:auto}main{padding:24px 0 48px}header>div{padding:20px 0}header b{font-size:18px}main>*+*{margin-top:18px}.primary{background:var(--accent);color:white;border-color:transparent}.primary:hover{filter:brightness(1.12)}.zero{padding:20px;text-align:center;color:var(--muted)}@media(max-width:650px){main,header>div{width:92%}.panel{padding:14px}h1{font-size:21px}main{padding-top:16px}.row{gap:8px}}
+:root{--ink:#123f3a;--muted:#536f69;--bg:#f3f5f0;--line:#dce5df;--accent:#086954}header{background:#103d36;color:#fff}header small{color:#b8d2ca}#csv{background:#ceef89;color:#173d32;border:none}.tabs{padding:4px;background:#e3eae4;border-radius:11px}.tabs button{border:0;background:none;padding:7px 16px}.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 5px #1b46341a}#filters{gap:8px}.cards{display:grid;grid-template-columns:1.22fr 1fr 1fr 1.08fr;gap:14px}.cards article{display:grid;gap:6px;position:relative;overflow:hidden}.cards strong{font-size:clamp(21px,2.15vw,32px);line-height:1.32;letter-spacing:-.025em}.hero{color:white;background:#106751;border:none}.hero small{color:#dbf9ec}.hero svg{position:absolute;bottom:0;right:0;opacity:.18}.band{background:#fff2e8;border-color:#f8d0b8;box-shadow:inset 5px 0 #d66033;color:#a83e19}.band small{color:#984020}.graphs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stage,.bar{display:grid;grid-template-columns:74px minmax(60px,1fr) 62px 60px;align-items:center;gap:8px;margin-top:8px}.stage svg{width:100%;height:38px}.stage b,.stage small,.bar b{text-align:right}.bar{grid-template-columns:55px 1fr 96px;width:100%;text-align:left;border:1px solid transparent;padding:5px 8px}.bar svg{width:100%;height:28px}.bar:hover,.bar[aria-pressed=true]{background:#eff8f0}.neg{color:#b53a15}.graphs h2{margin-bottom:5px}.scroll{margin-top:14px}.money{text-align:right}#detail summary{cursor:pointer}#detail td{vertical-align:top}summary{color:var(--accent);font-weight:600}#scope{margin-top:5px}#order{min-width:108px}@media(max-width:940px){.cards{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}}@media(max-width:650px){header small{display:none}.tabs{display:flex;width:100%}.tabs button{padding:5px;flex:1;font-size:13px}.cards{gap:8px}.stage{grid-template-columns:48px 1fr 42px 51px}.bar{grid-template-columns:38px 1fr 85px;padding-inline:2px}.cards strong{font-size:20px}.cards small{font-size:12px}#filters select,#filters button{padding:6px}#order{min-width:80px}}</style>
+<body><header><div class="row spread"><div class="row"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#ceef89" d="M0 4h35L20 18H5zM6 21h14l-8 11z"/><circle cx="28" cy="26" r="6" fill="#77cfb3"/></svg><b>山序零售</b><small>／　经营分析　·　2026 Q1</small></div><button id="csv">↓　导出 CSV</button></div></header>
+<main><div class="row spread"><div><h1>全渠道销售漏斗</h1><div id="scope" class="muted"></div></div><small>闭账快照　2026.03.31　/　人民币元</small></div>
+<div class="row spread"><nav class="tabs" aria-label="统计口径"><button data-b="order">订单日</button><button data-b="cash">现金流</button><button data-b="refund">退款日</button><button data-b="done">履约日</button></nav>
+<div id="filters" class="row"><select id="period" aria-label="月份"><option value="">全部月份</option><option value="2026-01">1 月</option><option value="2026-02">2 月</option><option value="2026-03">3 月</option></select><select id="channel" aria-label="渠道"><option value="">全部渠道</option></select><select id="order" aria-label="订单"><option value="">全部订单</option></select><button id="clear">清空筛选</button></div></div>
+<section class="cards" id="cards" aria-live="polite"></section>
+<div class="graphs"><section class="panel"><div class="row spread"><h2>订单转化</h2><small>按单去重 · 占入选比例</small></div><div id="funnel"></div></section>
+<section class="panel"><div class="row spread"><h2>渠道净额 <small>／ 元</small></h2><small>点击筛选 · 再点取消</small></div><div id="chart"></div></section></div>
+<section class="panel"><div class="row spread"><h2>对账明细　<small id="count"></small></h2><small>展开订单行查看包裹与退款</small></div><div class="scroll" tabindex="0"><table aria-label="对账明细"><thead><tr><th>订单行 / 追溯</th><th>统计日</th><th>渠道</th><th>商品</th><th>类型</th><th class="money">实收 / 元</th><th class="money">退款 / 元</th><th class="money">跨期 / 元</th><th class="money">净额 / 元</th></tr></thead><tbody id="detail"></tbody></table></div></section>
+</main>
+<script>
+'use strict'
+function ledger(data, basis, period='', channel='', order='') {
+  const {orders,packs,returns}=data, rows=[]
+  for(const line of orders){
+    if(channel && line.channel!==channel || order && line.order!==order) continue
+    const shipments=packs.filter(p=>p.line===line.line)
+    const full=shipments.reduce((n,p)=>n+p.qty,0)===line.qty
+    const done=full?shipments.map(p=>p.date).sort().at(-1):null
+    const refunds=returns.filter(r=>r.line===line.line)
+    const push=(date,received,rr,event)=>{
+      if(!date || !date.startsWith(period)) return
+      const refund=rr.reduce((v,r)=>v+r.cents,0)
+      const cross=rr.reduce((v,r)=>v+(r.date.slice(0,7)!==line.ordered.slice(0,7)?r.cents:0),0)
+      rows.push({...line,date,received,refund,cross,net:received-refund,event,done,
+        parcels:shipments.map(p=>p.parcel+'@'+p.date).join(' / '),
+        credits:rr.map(r=>r.refund+'@'+r.date).join(' / ')})
+    }
+    if(basis==='cash'||basis==='refund'){
+      if(basis==='cash') push(line.paid,line.cents,[],'收款')
+      for(const r of refunds) push(r.date,0,[r],'退款')
+    }else push(basis==='order'?line.ordered:done,line.paid?line.cents:0,refunds,'归属')
+  }
+  return rows.sort((a,b)=>b.date.localeCompare(a.date)||a.line.localeCompare(b.line))
+}
+function totals(rows){
+  const sum=k=>rows.reduce((v,r)=>v+r[k],0)
+  // Funnel counts distinct orders and tests every visible line for completion.
+  const sets=Array.from(new Set(rows.map(r=>r.order)),id=>rows.filter(r=>r.order===id))
+  const paid=sets.filter(g=>g.every(r=>r.paid))
+  const full=paid.filter(g=>g.every(r=>r.done))
+  return {received:sum('received'),refund:sum('refund'),net:sum('net'),cross:sum('cross'),
+    stages:[sets.length,paid.length,full.length,full.filter(g=>g.reduce((v,r)=>v+r.net,0)>0).length]}
+}
+const el=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+async function boot(){
+ const data=/*LOCAL_DATA*/null ?? await fetch('/inputs/sales.json').then(r=>{if(!r.ok)throw Error();return r.json()})
+ const period=el('period'),channel=el('channel'),order=el('order')
+let basis='order',rows=[]
+const money=n=>(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const distinct=k=>Array.from(new Set(data.orders.map(x=>x[k])))
+for(const k of ['channel','order'])for(const val of distinct(k))el(k).add(new Option(val,val))
+function draw(){
+ rows=ledger(data,basis,period.value,channel.value,order.value)
+ const t=totals(rows)
+ el('scope').textContent={order:'按下单日归属，冲回该行全部退款，含未付订单。',cash:'收款计正，退款计负，分别计入实际发生日。',refund:'仅显示退款发生日的负向现金流。',done:'按订单行最后一包发齐日归属，回溯全部退款。'}[basis]
+ document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===basis))
+ el('cards').innerHTML=[['net','净额','实收 − 退款','hero'],['received','实收','收款合计',''],['refund','退款','含跨期冲减',''],['cross','跨期冲减','退款月 ≠ 下单月','band']].map(([key,label,tip,cls])=>
+  '<article class="panel '+cls+'"><div>'+label+' / 元</div><strong id="'+key+'">'+money(t[key])+'</strong><small>'+tip+'</small>'+(cls==='hero'?'<svg width="110" height="92" viewBox="0 0 110 92" aria-hidden="true"><path d="M0 92L50 18l22 33 25-47 25 88" fill="#cff87a"/><path d="M40 92l34-56 35 56" fill="white"/></svg>':'')+'</article>').join('')
+ const width=n=>t.stages[0]?n/t.stages[0]*100:0
+ el('funnel').innerHTML=t.stages.map((n,i)=>{
+   const w=width(n),end=width(t.stages[i+1]??n)
+   return '<div class="stage"><span>'+['入选','已付','发齐','净正'][i]+'</span><svg aria-hidden="true" viewBox="-100 0 200 36" preserveAspectRatio="none"><path fill="'+['#095e4d','#24866a','#60b094','#b5d96c'][i]+'" d="M-'+w+' 0 H'+w+' L'+end+' 36 H-'+end+'Z"/></svg><b>'+n+' 单</b><small>'+w.toFixed(1)+'%</small></div>'
+ }).join('')
+ const bars=distinct('channel').filter(c=>!channel.value||channel.value===c).map(c=>[c,totals(rows.filter(r=>r.channel===c)).net])
+ const max=Math.max(1,...bars.map(x=>Math.abs(x[1])))
+ el('chart').innerHTML=bars.map(([c,n])=>{
+   const w=Math.abs(n)/max*99
+   return '<button class="bar" data-c="'+esc(c)+'" aria-pressed="'+(channel.value===c)+'"><span>'+esc(c)+'</span><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><rect y="4" height="18" rx="3" x="'+(n<0?100-w:100)+'" width="'+w+'" fill="'+(n<0?'#db6030':'#178769')+'"/><path d="M100 0v26" stroke="#73958b"/></svg><b class="'+(n<0?'neg':'')+'">'+money(n)+'</b></button>'
+ }).join('')
+ el('count').textContent=rows.length+' 条 · '+t.stages[0]+' 单'
+ el('csv').disabled=!rows.length
+ el('detail').innerHTML=rows.map(r=>'<tr><td><details><summary>'+esc(r.line)+'</summary><small>下单 '+r.ordered+' · 实收 '+(r.paid||'未付')+'<br>包裹 '+esc(r.parcels||'—')+'<br>退款 '+esc(r.credits||'—')+'</small></details></td><td>'+[r.date,r.channel,r.item,r.event].map(esc).join('</td><td>')+'</td>'+[r.received,r.refund,r.cross,r.net].map(n=>'<td class="money '+(n<0?'neg':'')+'">'+money(n)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="9" class="zero">无匹配记录，请清空筛选</td></tr>'
+}
+el('chart').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ channel.value=channel.value===b.dataset.c?'':b.dataset.c
+ draw()
+ Array.from(el('chart').children).find(x=>x.dataset.c===b.dataset.c)?.focus({preventScroll:true})
+}
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{basis=b.dataset.b;draw()})
+period.onchange=channel.onchange=order.onchange=draw
+el('clear').onclick=()=>{period.value=channel.value=order.value='';basis='order';draw()}
+el('csv').onclick=()=>{
+ const header=['口径','订单','订单行','统计日','渠道','商品','类型','实收元','退款元','跨期元','净额元','下单日','实收日','发齐日','包裹','退款记录']
+ const table=rows.map(r=>[document.querySelector('[data-b][aria-pressed=true]').textContent,r.order,r.line,r.date,r.channel,r.item,r.event,...[r.received,r.refund,r.cross,r.net].map(v=>(v/100).toFixed(2)),r.ordered,r.paid,r.done,r.parcels,r.credits])
+ const csv=[header,...table].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
+ a.download='sales-'+basis+'-'+(period.value||'Q1')+'.csv'
+ a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+draw()
+}
+boot().catch(err=>{document.querySelector('main').textContent='输入读取失败，请从题包根目录启动本地服务或使用独立预览。';console.error(err)})
+</script></body></html>

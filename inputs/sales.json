@@ -1,0 +1,334 @@
+{
+  "orders": [
+    {
+      "line": "S01-1",
+      "order": "S01",
+      "channel": "官网",
+      "item": "折叠椅",
+      "qty": 2,
+      "ordered": "2026-01-26",
+      "paid": "2026-01-27",
+      "cents": 30000
+    },
+    {
+      "line": "S02-1",
+      "order": "S02",
+      "channel": "门店",
+      "item": "营地灯",
+      "qty": 1,
+      "ordered": "2026-01-05",
+      "paid": "2026-01-05",
+      "cents": 12500
+    },
+    {
+      "line": "S02-2",
+      "order": "S02",
+      "channel": "门店",
+      "item": "防潮垫",
+      "qty": 1,
+      "ordered": "2026-01-05",
+      "paid": "2026-01-05",
+      "cents": 24550
+    },
+    {
+      "line": "S03-1",
+      "order": "S03",
+      "channel": "直播",
+      "item": "铝桌",
+      "qty": 2,
+      "ordered": "2026-01-08",
+      "paid": "2026-01-08",
+      "cents": 78000
+    },
+    {
+      "line": "S04-1",
+      "order": "S04",
+      "channel": "分销",
+      "item": "天幕",
+      "qty": 3,
+      "ordered": "2026-01-20",
+      "paid": "2026-01-21",
+      "cents": 92000
+    },
+    {
+      "line": "S05-1",
+      "order": "S05",
+      "channel": "官网",
+      "item": "收纳箱",
+      "qty": 1,
+      "ordered": "2026-01-30",
+      "paid": null,
+      "cents": 44900
+    },
+    {
+      "line": "S06-1",
+      "order": "S06",
+      "channel": "直播",
+      "item": "折叠椅",
+      "qty": 1,
+      "ordered": "2026-01-31",
+      "paid": "2026-02-01",
+      "cents": 65800
+    },
+    {
+      "line": "S07-1",
+      "order": "S07",
+      "channel": "门店",
+      "item": "营地灯",
+      "qty": 1,
+      "ordered": "2026-02-03",
+      "paid": "2026-02-03",
+      "cents": 23000
+    },
+    {
+      "line": "S08-1",
+      "order": "S08",
+      "channel": "官网",
+      "item": "防潮垫",
+      "qty": 1,
+      "ordered": "2026-02-06",
+      "paid": "2026-02-07",
+      "cents": 83000
+    },
+    {
+      "line": "S09-1",
+      "order": "S09",
+      "channel": "直播",
+      "item": "铝桌",
+      "qty": 2,
+      "ordered": "2026-02-11",
+      "paid": "2026-02-11",
+      "cents": 46100
+    },
+    {
+      "line": "S10-1",
+      "order": "S10",
+      "channel": "分销",
+      "item": "天幕",
+      "qty": 1,
+      "ordered": "2026-02-18",
+      "paid": "2026-02-18",
+      "cents": 135000
+    },
+    {
+      "line": "S11-1",
+      "order": "S11",
+      "channel": "直播",
+      "item": "收纳箱",
+      "qty": 1,
+      "ordered": "2026-02-22",
+      "paid": null,
+      "cents": 38900
+    },
+    {
+      "line": "S12-1",
+      "order": "S12",
+      "channel": "官网",
+      "item": "折叠椅",
+      "qty": 2,
+      "ordered": "2026-02-26",
+      "paid": "2026-02-27",
+      "cents": 73900
+    },
+    {
+      "line": "S13-1",
+      "order": "S13",
+      "channel": "门店",
+      "item": "营地灯",
+      "qty": 1,
+      "ordered": "2026-03-01",
+      "paid": "2026-03-01",
+      "cents": 61200
+    },
+    {
+      "line": "S14-1",
+      "order": "S14",
+      "channel": "分销",
+      "item": "防潮垫",
+      "qty": 2,
+      "ordered": "2026-03-09",
+      "paid": "2026-03-09",
+      "cents": 168000
+    },
+    {
+      "line": "S15-1",
+      "order": "S15",
+      "channel": "直播",
+      "item": "铝桌",
+      "qty": 1,
+      "ordered": "2026-03-14",
+      "paid": "2026-03-16",
+      "cents": 36600
+    },
+    {
+      "line": "S16-1",
+      "order": "S16",
+      "channel": "官网",
+      "item": "天幕",
+      "qty": 1,
+      "ordered": "2026-03-18",
+      "paid": null,
+      "cents": 8800
+    }
+  ],
+  "packs": [
+    {
+      "parcel": "P101",
+      "line": "S01-1",
+      "date": "2026-01-29",
+      "qty": 1
+    },
+    {
+      "parcel": "P102",
+      "line": "S01-1",
+      "date": "2026-02-02",
+      "qty": 1
+    },
+    {
+      "parcel": "P103",
+      "line": "S02-1",
+      "date": "2026-01-05",
+      "qty": 1
+    },
+    {
+      "parcel": "P104",
+      "line": "S02-2",
+      "date": "2026-01-06",
+      "qty": 1
+    },
+    {
+      "parcel": "P105",
+      "line": "S03-1",
+      "date": "2026-01-12",
+      "qty": 1
+    },
+    {
+      "parcel": "P106",
+      "line": "S03-1",
+      "date": "2026-01-13",
+      "qty": 1
+    },
+    {
+      "parcel": "P107",
+      "line": "S04-1",
+      "date": "2026-01-26",
+      "qty": 1
+    },
+    {
+      "parcel": "P108",
+      "line": "S04-1",
+      "date": "2026-01-29",
+      "qty": 1
+    },
+    {
+      "parcel": "P109",
+      "line": "S04-1",
+      "date": "2026-02-04",
+      "qty": 1
+    },
+    {
+      "parcel": "P110",
+      "line": "S06-1",
+      "date": "2026-02-08",
+      "qty": 1
+    },
+    {
+      "parcel": "P111",
+      "line": "S07-1",
+      "date": "2026-02-03",
+      "qty": 1
+    },
+    {
+      "parcel": "P112",
+      "line": "S08-1",
+      "date": "2026-02-11",
+      "qty": 1
+    },
+    {
+      "parcel": "P113",
+      "line": "S09-1",
+      "date": "2026-02-15",
+      "qty": 1
+    },
+    {
+      "parcel": "P114",
+      "line": "S09-1",
+      "date": "2026-02-17",
+      "qty": 1
+    },
+    {
+      "parcel": "P115",
+      "line": "S12-1",
+      "date": "2026-02-28",
+      "qty": 1
+    },
+    {
+      "parcel": "P116",
+      "line": "S12-1",
+      "date": "2026-03-02",
+      "qty": 1
+    },
+    {
+      "parcel": "P117",
+      "line": "S13-1",
+      "date": "2026-03-01",
+      "qty": 1
+    },
+    {
+      "parcel": "P118",
+      "line": "S14-1",
+      "date": "2026-03-10",
+      "qty": 1
+    },
+    {
+      "parcel": "P119",
+      "line": "S14-1",
+      "date": "2026-03-12",
+      "qty": 1
+    }
+  ],
+  "returns": [
+    {
+      "refund": "R201",
+      "line": "S01-1",
+      "date": "2026-02-08",
+      "cents": 8000
+    },
+    {
+      "refund": "R202",
+      "line": "S02-2",
+      "date": "2026-01-10",
+      "cents": 4550
+    },
+    {
+      "refund": "R203",
+      "line": "S02-2",
+      "date": "2026-02-06",
+      "cents": 2000
+    },
+    {
+      "refund": "R204",
+      "line": "S03-1",
+      "date": "2026-01-20",
+      "cents": 78000
+    },
+    {
+      "refund": "R205",
+      "line": "S08-1",
+      "date": "2026-03-02",
+      "cents": 15000
+    },
+    {
+      "refund": "R206",
+      "line": "S09-1",
+      "date": "2026-02-22",
+      "cents": 5500
+    },
+    {
+      "refund": "R207",
+      "line": "S14-1",
+      "date": "2026-03-15",
+      "cents": 20000
+    }
+  ]
+}

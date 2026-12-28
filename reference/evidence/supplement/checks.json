@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "started": "2026-12-28T20:27:19.380719+08:00",
+    "node": "v22.23.1",
+    "source": "fresh copy",
+    "network": "file + loopback only",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+    "passed": true
+  },
+  "finished": "2026-12-28T20:27:27.452683+08:00",
+  "tests": [
+    {
+      "test": "desktop width",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "F2 store keyboard clear",
+      "actual": "",
+      "expected": "",
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "F2 restored orders",
+      "actual": "16 单",
+      "expected": "16 单",
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "F3 P101@2026-01-29",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "F3 P102@2026-02-02",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "F3 R201@2026-02-08",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "mobile width",
+      "actual": true,
+      "expected": true,
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "preview",
+      "actual": "7,966.00",
+      "expected": "7,966.00",
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "external requests",
+      "actual": [],
+      "expected": [],
+      "equal": true,
+      "intentionalMismatch": false
+    },
+    {
+      "test": "console and page errors",
+      "actual": [],
+      "expected": [],
+      "equal": true,
+      "intentionalMismatch": false
+    }
+  ],
+  "errors": [],
+  "external": []
+}
